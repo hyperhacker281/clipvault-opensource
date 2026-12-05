@@ -4,9 +4,9 @@
 
 Send text and files from a desktop to a phone or tablet, keep a short clipboard history, and store vault entries encrypted on the client. An optional password-protected drop box gives visitors a place to share files with you.
 
-[Try the animated clipboard demo](https://project-workflow-demos.vercel.app/#clipvault)
+[Try the animated clipboard demo](https://clipvault-live-demo.vercel.app/)
 
-[![Windows clipboard and Android inbox after a simulated transfer](docs/demo-preview.png)](https://project-workflow-demos.vercel.app/#clipvault)
+[![Windows clipboard and Android inbox after a simulated transfer](docs/demo-preview.png)](https://clipvault-live-demo.vercel.app/)
 
 ## What runs where
 
