@@ -1,0 +1,1 @@
+{ "name": "clipvault-share", "version": "1.0.0", "private": true, "description": "Password-protected public drop box for Clipvault. Off by default; switched on and off from the private Clipvault.", "main": "server.js", "engines": { "node": ">=24" } }

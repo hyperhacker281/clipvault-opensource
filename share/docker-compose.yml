@@ -1,0 +1,31 @@
+# Deployed by Coolify as its OWN app (own container, own volume, own network). It shares nothing with the
+# private Clipvault or the VM: no docker socket, no host paths, no other volumes.
+services:
+  share:
+    build: .
+    restart: unless-stopped
+    mem_limit: 256m
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "8080"
+    environment:
+      ALLOWED_HOSTS: ${SHARE_HOST}
+      SHARE_PASSWORD_HASH: ${SHARE_PASSWORD_HASH}
+      SHARE_SECRET: ${SHARE_SECRET}
+    volumes:
+      - share-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  share-data:

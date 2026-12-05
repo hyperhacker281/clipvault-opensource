@@ -1,0 +1,29 @@
+# Clipvault private server
+services:
+  clipvault:
+    build: .
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:8080}
+      CLIP_RETENTION_DAYS: "7"
+      CLIP_MAX: "500"
+      MAX_UPLOAD_MB: "2048"
+      MAX_BUNDLE_MB: "2048"
+      SHARE_URL: ${SHARE_URL:-}
+      SHARE_SECRET: ${SHARE_SECRET:-}
+      SHARE_VIA: ${SHARE_VIA:-}
+    volumes:
+      - clipvault-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  clipvault-data:

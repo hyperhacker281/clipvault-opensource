@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="send" android:enabled="true" android:icon="@drawable/ic_notif"
+        android:shortcutShortLabel="@string/sc_send" android:shortcutLongLabel="@string/sc_send">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="org.selfhosted.clipvault" android:targetClass="org.selfhosted.clipvault.ClipSendActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="settings" android:enabled="true" android:icon="@drawable/ic_notif"
+        android:shortcutShortLabel="@string/sc_settings" android:shortcutLongLabel="@string/sc_settings">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="org.selfhosted.clipvault" android:targetClass="org.selfhosted.clipvault.SettingsActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Share</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <section id="login" hidden>
+    <h1>Private share</h1>
+    <form id="login-form" autocomplete="off">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required maxlength="200" autofocus>
+      <button type="submit" class="primary">Open</button>
+      <p id="login-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <header>
+      <h1>Share</h1>
+      <button id="logout" class="ghost" type="button">Sign out</button>
+    </header>
+
+    <div class="card" id="drop">
+      <h2>Send something in</h2>
+      <p class="hint">It appears in the private Clipvault, then it is removed from here.</p>
+      <textarea id="drop-text" rows="3" maxlength="200000" placeholder="Type or paste text"></textarea>
+      <div class="row">
+        <button id="drop-send" class="primary" type="button">Send text</button>
+        <label class="btn ghost" for="drop-file">Choose files<input id="drop-file" type="file" multiple hidden></label>
+      </div>
+      <div id="zone" class="zone" tabindex="0">Drop files here</div>
+      <p id="drop-msg" role="status"></p>
+    </div>
+
+    <h2>Shared with you</h2>
+    <ul id="items" class="items"></ul>
+    <p id="empty" class="hint" hidden>Nothing here yet.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

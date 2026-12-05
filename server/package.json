@@ -1,0 +1,9 @@
+{
+  "name": "clipvault",
+  "version": "1.15.0",
+  "private": true,
+  "description": "Synced clipboard and end-to-end encrypted vault (private, Tailscale only)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "icons": "node tools/make-icons.js" },
+  "engines": { "node": ">=24" }
+}

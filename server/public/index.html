@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clipvault</title>
+<meta name="description" content="Synced clipboard and encrypted vault for your devices">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clipvault">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<!-- iPad launch screens (Home Screen app), one per screen size, orientation and theme -->
+<link rel="apple-touch-startup-image" href="/splash/ipad-1032x1376-portrait-light.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1032x1376-landscape-light.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1024x1366-portrait-light.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1024x1366-landscape-light.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1210-portrait-light.png" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1210-landscape-light.png" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1194-portrait-light.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1194-landscape-light.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-820x1180-portrait-light.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-820x1180-landscape-light.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1112-portrait-light.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1112-landscape-light.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-810x1080-portrait-light.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-810x1080-landscape-light.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-768x1024-portrait-light.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-768x1024-landscape-light.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-744x1133-portrait-light.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-744x1133-landscape-light.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1032x1376-portrait-dark.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1032x1376-landscape-dark.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1024x1366-portrait-dark.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-1024x1366-landscape-dark.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1210-portrait-dark.png" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1210-landscape-dark.png" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1194-portrait-dark.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1194-landscape-dark.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-820x1180-portrait-dark.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-820x1180-landscape-dark.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1112-portrait-dark.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-834x1112-landscape-dark.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-810x1080-portrait-dark.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-810x1080-landscape-dark.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-768x1024-portrait-dark.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-768x1024-landscape-dark.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-744x1133-portrait-dark.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="/splash/ipad-744x1133-landscape-dark.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="8" fill="var(--accent)"/><path d="M11 9.5h10a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H11A1.5 1.5 0 0 1 9.5 22V11A1.5 1.5 0 0 1 11 9.5Z" fill="none" stroke="var(--on-accent)" stroke-width="2"/><path d="M13 8h6v3h-6z" fill="var(--on-accent)"/><circle cx="16" cy="17.5" r="2.2" fill="var(--on-accent)"/></svg>
+    <span>Clipvault</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-clip" aria-controls="view-clip" aria-selected="true" data-view="clip">Clipboard</button>
+    <button role="tab" id="tab-vault" aria-controls="view-vault" aria-selected="false" data-view="vault">Vault</button>
+    <button role="tab" id="tab-received" aria-controls="view-received" aria-selected="false" data-view="received" hidden>Received</button>
+  </nav>
+  <div class="me">
+    <span class="live" id="live" title="Connecting"><i></i><span id="live-text">Connecting</span></span>
+    <button class="chip" id="device-btn" title="Rename this device"></button>
+    <button class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ CLIPBOARD ============ -->
+  <section id="view-clip" class="view on" role="tabpanel" aria-labelledby="tab-clip">
+    <div class="devices" id="devices" aria-label="Devices online"></div>
+
+    <div class="helper-tip card" id="helper-tip" hidden>
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <div class="tx"><b>Keep syncing when this window is closed.</b> A web page stops when you close it. Install the small laptop helper once: it runs in the background, sends what you copy and receives clips from your other devices, and starts with your laptop.</div>
+      <a class="btn primary" id="helper-dl" download>Download</a>
+      <button class="icon-btn sm" id="helper-x" aria-label="Hide this tip" title="Hide this tip"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+
+    <div class="composer card" id="composer">
+      <div class="composer-actions">
+        <button class="btn primary big" id="paste-btn">
+          <svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg>
+          Paste from this device
+        </button>
+        <div class="auto" id="auto-banner" hidden></div>
+        <p class="hint">Or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd> anywhere on this page, or drop files and folders here. Several files picked together arrive as one clip; a folder is packed into one .zip with its structure kept. Up to 2 GB.</p>
+      </div>
+      <div class="composer-write">
+        <textarea id="compose-text" rows="3" placeholder="Or type a note, link, or snippet…"></textarea>
+        <div class="composer-row">
+          <label class="file-btn btn ghost"><input type="file" id="file-input" multiple hidden>
+            <svg viewBox="0 0 24 24"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7L10 17.3a1.7 1.7 0 0 1-2.4-2.4L15.5 7"/></svg>
+            File or photo
+          </label>
+          <label class="file-btn btn ghost" id="folder-btn"><input type="file" id="folder-input" webkitdirectory multiple hidden>
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Folder
+          </label>
+          <label class="select-wrap" title="Delete this clip automatically">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+            <select id="ttl">
+              <option value="60">Delete after 1 min</option>
+              <option value="600">Delete after 10 min</option>
+              <option value="3600">Delete after 1 hour</option>
+              <option value="86400" selected>Delete after 1 day</option>
+              <option value="604800">Delete after 7 days</option>
+            </select>
+          </label>
+          <span class="spacer"></span>
+          <button class="btn primary" id="send-btn">Send <kbd class="kbd-on-dark">⌘↵</kbd></button>
+        </div>
+      </div>
+      <div class="upload" id="upload" hidden><div class="upload-text" id="upload-text"></div><div class="upload-bar"><i id="upload-bar"></i></div></div>
+      <div class="drop-veil" aria-hidden="true">Drop files or a folder to send to all devices</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="clip-search" type="search" placeholder="Search history" aria-label="Search clipboard history"></div>
+      <div class="filters" id="clip-filters">
+        <button class="pill on" data-f="all">All</button>
+        <button class="pill" data-f="text">Text</button>
+        <button class="pill" data-f="image">Images</button>
+        <button class="pill" data-f="file">Files</button>
+        <button class="pill" data-f="pinned">Pinned</button>
+      </div>
+      <button class="btn ghost danger-text" id="clear-btn">Clear unpinned</button>
+    </div>
+    <ul class="clips" id="clips" aria-live="polite"></ul>
+    <p class="empty" id="clips-empty" hidden>Nothing here yet. Copy something on any device and press <b>Paste from this device</b>.</p>
+  </section>
+
+  <!-- ============ VAULT ============ -->
+  <section id="view-vault" class="view" role="tabpanel" aria-labelledby="tab-vault">
+    <!-- server not reached yet: never show "create" until it says there is no vault -->
+    <div class="gate card" id="vault-offline" hidden>
+      <div class="gate-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>Connecting to your vault…</h2>
+      <p>Clipvault can't reach the server right now. Your vault is safe there; it opens as soon as the connection is back.</p>
+    </div>
+    <!-- setup -->
+    <div class="gate card" id="vault-setup" hidden>
+      <div class="gate-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>Create your vault</h2>
+      <p>Choose a master password. Everything in the vault is encrypted on your device with it before it is saved, so the server only ever stores scrambled data.</p>
+      <p class="warn-line"><b>There is no reset.</b> If you forget the master password, the vault cannot be opened. Write it down somewhere safe.</p>
+      <form id="setup-form" autocomplete="off">
+        <label>Master password<input type="password" id="setup-pw" autocomplete="new-password" required minlength="10"></label>
+        <div class="meter"><i id="setup-meter"></i></div>
+        <p class="meter-text" id="setup-meter-text">At least 10 characters. A few random words work well.</p>
+        <label>Repeat it<input type="password" id="setup-pw2" autocomplete="new-password" required></label>
+        <button class="btn primary big wide" type="submit">Create vault</button>
+      </form>
+    </div>
+    <!-- locked -->
+    <div class="gate card" id="vault-locked" hidden>
+      <div class="gate-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
+      <h2>Vault locked</h2>
+      <p>Enter your master password to unlock.</p>
+      <form id="unlock-form" autocomplete="off">
+        <input type="text" name="username" value="Clipvault" autocomplete="username" hidden>
+        <label class="sr">Master password<input type="password" id="unlock-pw" autocomplete="current-password" required placeholder="Master password"></label>
+        <button class="btn primary big wide" type="submit" id="unlock-btn">Unlock</button>
+        <p class="err" id="unlock-err" hidden></p>
+        <button type="button" class="btn ghost big wide" id="bio-btn" hidden>
+          <svg viewBox="0 0 24 24"><path d="M12 11v3M8.5 8.5A5 5 0 0 1 17 12v1a10 10 0 0 1-1 4.5M7 12a5 5 0 0 1 .6-2.4M7 15.5c.6 1.4 1 2.9 1 4.5M12 17v4M4 9a9 9 0 0 1 15.4-3.4M20.6 9.6c.3 1 .4 1.9.4 2.9"/></svg>
+          <span id="bio-btn-label">Unlock with fingerprint / screen lock</span>
+        </button>
+        <button type="button" class="btn ghost big wide" id="pk-btn" hidden>
+          <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9.5 16a3.5 3.5 0 0 0 5 0"/></svg>
+          <span id="pk-btn-label">Unlock with Face ID</span>
+        </button>
+      </form>
+    </div>
+    <!-- unlocked -->
+    <div class="ai-banner" id="ai-banner" hidden></div>
+    <div class="ai-waiting" id="ai-waiting" hidden>An AI access request is waiting. Unlock the vault to review it.</div>
+    <div class="vault" id="vault-open" hidden>
+      <aside class="vside">
+        <button class="btn primary wide" id="new-entry" aria-label="New item">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New item</span>
+        </button>
+        <div class="chipbar">
+          <nav class="cats" id="cats" aria-label="Categories"></nav>
+          <div class="tags-head" id="tags-head" hidden>Tags</div>
+          <nav class="cats" id="tagnav" aria-label="Tags"></nav>
+        </div>
+        <button class="btn ghost wide" id="ai-btn" aria-label="AI access" title="AI access">
+          <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg><span class="lbl">AI access</span>
+        </button>
+        <button class="btn ghost wide" id="lock-btn" aria-label="Lock now" title="Lock now">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="lbl">Lock now</span>
+        </button>
+        <p class="autolock" id="autolock-note"></p>
+      </aside>
+      <div class="vlist">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="vault-search" type="search" placeholder="Search vault  ( / )" aria-label="Search vault"></div>
+        <ul class="entries" id="entries"></ul>
+        <p class="empty" id="entries-empty" hidden>No items yet. Press <b>New item</b> to add a login, card, Wi‑Fi network, server or note.</p>
+      </div>
+      <div class="vdetail" id="detail"><div class="detail-empty">Select an item</div></div>
+    </div>
+  </section>
+  <!-- ============ RECEIVED (inside the Android and Windows apps) ============ -->
+  <section id="view-received" class="view" role="tabpanel" aria-labelledby="tab-received">
+    <div class="rc-wrap">
+      <div class="card rc-card">
+        <div class="rc-head"><h3>Received files</h3></div>
+        <p class="set-note" id="rc-note"></p>
+        <ul class="rc-list" id="rc-list"></ul>
+      </div>
+      <div class="card rc-card">
+        <div class="rc-head"><h3>Settings for received files</h3></div>
+        <div class="set-row"><div class="set-tx"><b>Move to folder</b><small id="rc-folder"></small></div><button type="button" class="btn ghost sm" id="rc-folder-pick">Choose…</button></div>
+        <label class="set-row"><div class="set-tx"><b>Move received files there automatically</b><small>Off: they stay in Clipvault and are deleted with their clip</small></div><span class="switch"><input type="checkbox" id="rc-automove"><i></i></span></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- file viewer -->
+<dialog id="viewer" class="viewer">
+  <div class="vw-head">
+    <div class="vw-title"><b id="vw-name"></b><small id="vw-meta"></small></div>
+    <div class="vw-acts" id="vw-acts"></div>
+    <button type="button" class="icon-btn" id="vw-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="vw-body" id="vw-body"></div>
+</dialog>
+
+<!-- entry editor -->
+<dialog id="editor" class="sheet tall">
+  <form id="editor-form" method="dialog" autocomplete="off">
+    <header class="sheet-head">
+      <h2 id="editor-title">New item</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="sheet-body ed-body">
+      <div class="ed-sec">
+        <div class="ed-cap">Type</div>
+        <div class="cat-picker" id="cat-picker"></div>
+      </div>
+      <div class="ed-sec">
+        <label class="ed-cap" for="ed-title">Name</label>
+        <input id="ed-title" class="ed-name" required placeholder="e.g. Gmail, Stripe, Home Wi‑Fi">
+      </div>
+      <div class="ed-sec">
+        <div class="ed-cap">Details</div>
+        <div id="ed-fields" class="ed-fields"></div>
+        <button type="button" class="btn ghost ed-add" id="add-field"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a field</button>
+      </div>
+      <div class="ed-sec ai-box">
+        <div class="ed-cap"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>AI access</div>
+        <select id="ed-ai" hidden><option value="usable">Usable</option><option value="name">Name only</option><option value="hidden">Hidden</option></select>
+        <div class="seg seg-wide" id="ed-ai-seg" role="radiogroup" aria-label="AI access">
+          <button type="button" data-v="usable" role="radio">Usable</button>
+          <button type="button" data-v="name" role="radio">Name only</button>
+          <button type="button" data-v="hidden" role="radio">Hidden</button>
+        </div>
+        <p class="ai-explain" id="ed-ai-explain"></p>
+        <label id="ed-ai-sites-wrap" class="ed-sites">Only for these sites (optional)
+          <input id="ed-ai-sites" placeholder="e.g. stripe.com, api.github.com" autocapitalize="off" spellcheck="false">
+        </label>
+        <div class="ai-chips" id="ed-ai-names"></div>
+      </div>
+      <details class="ed-sec ed-more">
+        <summary>Notes, tags and favourite</summary>
+        <label>Notes<textarea id="ed-notes" rows="4" placeholder="Recovery codes, security questions, instructions…"></textarea></label>
+        <label>Tags<input id="ed-tags" placeholder="work, personal (comma separated)"></label>
+        <label class="set-row plain"><div class="set-tx"><b>Favourite</b><small>Shown first in the list</small></div><span class="switch"><input type="checkbox" id="ed-fav"><i></i></span></label>
+      </details>
+    </div>
+    <footer class="sheet-foot">
+      <button type="button" class="btn ghost danger-text" id="ed-delete" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" value="save">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- password generator -->
+<dialog id="gen" class="sheet small">
+  <form method="dialog">
+    <header class="sheet-head">
+      <h2>Password generator</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="sheet-body">
+      <div class="gen-out"><code id="gen-out"></code><button type="button" class="icon-btn" id="gen-again" aria-label="Generate again" title="Generate again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
+      <div class="seg" id="gen-mode"><button type="button" class="on" data-m="chars">Characters</button><button type="button" data-m="words">Words</button></div>
+      <label class="range">Length <b id="gen-len-v">20</b><input type="range" id="gen-len" min="8" max="64" value="20"></label>
+      <div id="gen-char-opts" class="gen-opts">
+        <label class="check"><input type="checkbox" id="gen-upper" checked> A–Z</label>
+        <label class="check"><input type="checkbox" id="gen-digits" checked> 0–9</label>
+        <label class="check"><input type="checkbox" id="gen-symbols" checked> !@#$</label>
+        <label class="check"><input type="checkbox" id="gen-ambig"> Avoid look‑alikes (l, 1, O, 0)</label>
+      </div>
+    </div>
+    <footer class="sheet-foot">
+      <button type="button" class="btn ghost" id="gen-copy">Copy</button>
+      <span class="spacer"></span>
+      <button type="submit" class="btn primary" id="gen-use" value="use">Use password</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- settings -->
+<dialog id="settings" class="sheet tall">
+  <form method="dialog">
+    <header class="sheet-head">
+      <h2>Settings</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="sheet-body set-body">
+
+      <section class="set-group">
+        <h3><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>This device</h3>
+        <div class="set-row stack">
+          <div class="set-tx"><b>Device name</b><small>Shown on clips you send and in the online list.</small></div>
+          <input id="set-device" maxlength="40">
+        </div>
+        <button type="button" class="set-row link" id="set-keys">
+          <div class="set-tx"><b>Keyboard shortcuts</b><small>For an iPad keyboard or a laptop (⌘/ or ?)</small></div><span class="chev">›</span>
+        </button>
+        <button type="button" class="set-row link" id="set-app" hidden>
+          <div class="set-tx"><b>Android app settings</b><small>Background sync, battery, connection status</small></div><span class="chev">›</span>
+        </button>
+      </section>
+
+      <section class="set-group" id="public-group" hidden>
+        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Public page</h3>
+        <label class="set-row">
+          <div class="set-tx"><b>Public share page</b><small id="public-note">Off</small></div>
+          <span class="switch"><input type="checkbox" id="set-public"><i></i></span>
+        </label>
+        <div class="set-row stack"><div class="set-tx"><small>A separate password-protected site. Only clips you send there with the globe button show up. Whatever a visitor drops in arrives here as a clip. Turning it off removes everything on it.</small></div></div>
+      </section>
+
+      <section class="set-group" id="push-group">
+        <h3><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Notifications</h3>
+        <p class="set-note" id="push-status"></p>
+        <label class="set-row" id="push-prev-row" hidden>
+          <div class="set-tx"><b>Show the clip's text</b><small>Off: only who sent something (handy on a shared iPad)</small></div>
+          <span class="switch"><input type="checkbox" id="push-prev"><i></i></span>
+        </label>
+        <div class="set-actions">
+          <button type="button" class="btn" id="push-on" hidden>Turn on notifications</button>
+          <button type="button" class="btn ghost" id="push-test" hidden>Send a test</button>
+          <button type="button" class="btn ghost" id="push-off" hidden>Turn off</button>
+        </div>
+        <details class="howto"><summary>Keep notifications on screen (iPad)</summary><pre>iPad Settings > Notifications > Clipvault:
+1. Allow Notifications: on.
+2. Lock Screen, Notification Center and Banners: all on.
+3. Banner Style: Persistent  (banners then stay until you swipe them away).
+4. Badges: on  (the app icon shows how many are waiting).
+Notifications also stay in Notification Center until you clear them.
+Tapping one opens Clipvault on that clip, ready to copy.</pre></details>
+      </section>
+
+      <section class="set-group">
+        <h3><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Clipboard sync</h3>
+        <label class="set-row">
+          <div class="set-tx"><b>Send what I copy automatically</b><small>While Clipvault is open on this device</small></div>
+          <span class="switch"><input type="checkbox" id="set-autodetect"><i></i></span>
+        </label>
+        <label class="set-row">
+          <div class="set-tx"><b>Put clips from other devices on my clipboard</b><small>While Clipvault is open and in front</small></div>
+          <span class="switch"><input type="checkbox" id="set-autocopy"><i></i></span>
+        </label>
+        <p class="set-note">Chrome and Edge allow both after you say yes once. Safari (iPad, iPhone, Mac) only allows clipboard access when you tap, so there use <b>Paste from this device</b> and the Copy buttons. Passwords never go into the history: they go straight onto your other devices' clipboards (see Vault security).</p>
+      </section>
+
+      <section class="set-group">
+        <h3><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Vault security</h3>
+        <div id="set-app-vault" hidden>
+          <label class="set-row">
+            <div class="set-tx"><b id="set-bio-name">Unlock with fingerprint</b><small id="set-bio-note">Or your phone's screen lock</small></div>
+            <span class="switch"><input type="checkbox" id="set-bio"><i></i></span>
+          </label>
+          <label class="set-row">
+            <div class="set-tx"><b>Lock when I leave the app</b><small>Home screen or switching apps</small></div>
+            <span class="switch"><input type="checkbox" id="set-leave"><i></i></span>
+          </label>
+        </div>
+        <label class="set-row" id="set-pk-row" hidden>
+          <div class="set-tx"><b id="set-pk-name">Unlock with Face ID</b><small>On this device only. The vault key stays encrypted here; the server never sees it.</small></div>
+          <span class="switch"><input type="checkbox" id="set-pk"><i></i></span>
+        </label>
+        <label class="set-row">
+          <div class="set-tx"><b>Lock after inactivity</b></div>
+          <select id="set-autolock"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select>
+        </label>
+        <label class="set-row">
+          <div class="set-tx"><b>Clear copied passwords</b><small>From the clipboard, after</small></div>
+          <select id="set-clear"><option value="0">Never</option><option value="20">20 seconds</option><option value="45">45 seconds</option><option value="90">90 seconds</option></select>
+        </label>
+        <label class="set-row">
+          <div class="set-tx"><b>Copy vault passwords to my other devices</b><small>Straight onto the clipboard of the Windows and Android apps (the iPad gets a Copy button), cleared after the time above. Never stored or kept in history.</small></div>
+          <span class="switch"><input type="checkbox" id="set-relay"><i></i></span>
+        </label>
+        <button type="button" class="set-row link" id="set-ai-open">
+          <div class="set-tx"><b>AI access</b><small>Sessions, shared keys and activity</small></div><span class="chev">›</span>
+        </button>
+        <button type="button" class="set-row link" id="set-changepw">
+          <div class="set-tx"><b>Change master password</b></div><span class="chev">›</span>
+        </button>
+        <button type="button" class="set-row link" id="set-export">
+          <div class="set-tx"><b>Export encrypted backup</b><small>A file that only your master password opens</small></div><span class="chev">›</span>
+        </button>
+        <label class="set-row link">
+          <div class="set-tx"><b>Import backup</b></div><span class="chev">›</span>
+          <input type="file" id="set-import" accept="application/json,.json" hidden>
+        </label>
+      </section>
+
+      <section class="set-group">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Laptop helper</h3>
+        <p class="set-note">Keeps syncing on your laptop with the browser closed, and starts with the laptop. Install once. Text only.
+          On Windows, use the <b>Windows app</b>: an icon next to the clock that opens Clipvault, syncs in the background and updates itself.</p>
+        <div class="set-actions">
+          <a class="btn" href="/api/download/windows" download>Windows app</a>
+          <a class="btn ghost" href="/helper/clipvault-setup.cmd" download>Windows script (old)</a>
+          <a class="btn ghost" href="/helper/clipvault-sync.sh" download>Mac / Linux script</a>
+        </div>
+        <details class="howto"><summary>How to install it</summary><pre id="helper-howto"></pre></details>
+      </section>
+
+      <section class="set-group">
+        <h3><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Android: send by itself</h3>
+        <p class="set-note">Android blocks apps from reading the clipboard in the background. A one-time setup over USB lets the Clipvault app (1.0.7+) send what you copy without opening it.</p>
+        <div id="auto-app" hidden>
+          <p class="set-note auto-status" id="auto-status"></p>
+          <label class="set-row" id="auto-sens-row" hidden>
+            <div class="set-tx"><b>Share passwords with my devices</b><small>Passwords you copy in a password manager go straight onto your other devices' clipboards, are cleared after a minute and never go into the history.</small></div>
+            <span class="switch"><input type="checkbox" id="auto-sens"><i></i></span>
+          </label>
+          <div class="set-actions">
+            <button type="button" class="btn" id="auto-restart">Restart automatic sending</button>
+            <button type="button" class="btn ghost" id="auto-overlay" hidden>Display over other apps</button>
+            <button type="button" class="btn ghost" id="auto-refresh">Check again</button>
+          </div>
+        </div>
+        <div class="set-actions">
+          <a class="btn ghost" href="/helper/clipvault-phone-setup.cmd" download>Phone setup (Windows)</a>
+        </div>
+        <details class="howto"><summary>How to run it</summary><pre>1. Update the Clipvault app on the phone (1.0.7 or later).
+2. Phone: Settings > Developer options > USB debugging on.
+3. Plug the phone into the laptop with a data cable.
+4. Double-click clipvault-phone-setup.cmd (if Windows warns: More info > Run anyway).
+5. Phone: tap Allow when it asks about USB debugging,
+   and Allow if it asks about access to device logs.
+6. Check here in the app: the line above says "On". If it says "Started", press Home once,
+   come back and tap Check again. You can turn USB debugging off again.
+Android 13+ only offers "Allow one-time access" for device logs. That is fine: it lasts while
+Clipvault runs. After a phone restart, open Clipvault once and tap Allow again.</pre></details>
+      </section>
+
+      <section class="set-group">
+        <h3><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3"/></svg>Shortcuts and command line</h3>
+        <p class="set-note">Every call that changes something needs the header <code>X-Clipvault: 1</code>; add <code>X-Device</code> to name the sender.</p>
+        <details class="howto"><summary>iPad / iPhone: add Clipvault to the Share button</summary>
+          <p>Apple does not let Home Screen web apps join the Share button, but a Shortcut can. Make it once (about a minute):</p>
+          <ol>
+            <li>Open the <b>Shortcuts</b> app → <b>+</b> → name it <b>Send to Clipvault</b>.</li>
+            <li>Tap <b>ⓘ</b> (or the name ▾ → Details) → turn on <b>Show in Share Sheet</b>. Under <i>Receive</i>, keep <b>Text, URLs, Images, Files and Media</b>. Set <i>If there's no input</i> to <b>Get Clipboard</b>.</li>
+            <li>Add the action <b>Get Contents of URL</b>. URL: <code class="copyable" data-url="/api/clips"></code></li>
+            <li>Tap <b>Show More</b>: Method <b>POST</b>; Headers <code>X-Clipvault</code> = <code>1</code> and <code>X-Device</code> = <code>iPad</code>; Request Body <b>File</b> → choose <b>Shortcut Input</b>.</li>
+            <li>Done. Now in any app: <b>Share</b> → <b>Send to Clipvault</b> (scroll the list, or <i>Edit Actions</i> to move it up). Text, links, photos and files arrive on your other devices.</li>
+            <li>Optional: long-press the shortcut → <b>Add to Home Screen</b> for a one-tap "send my clipboard" button.</li>
+          </ol>
+        </details>
+        <details class="howto"><summary>iPad / iPhone: one-tap buttons in Control Center</summary>
+          <p>Two small Shortcuts give you one tap to send and one tap to receive, from anywhere, without opening Clipvault. Make each once:</p>
+          <ol>
+            <li><b>Send clipboard</b>: Shortcuts app → <b>+</b> → name it <b>Send clipboard</b> → add <i>Get Clipboard</i> → add <i>Get Contents of URL</i>: <code class="copyable" data-url="/api/clips"></code>, Show More: Method <b>POST</b>, Headers <code>X-Clipvault</code> = <code>1</code> and <code>X-Device</code> = <code>iPad</code>, Request Body <b>File</b> = Clipboard → optionally add <i>Show Notification</i> "Sent".</li>
+            <li><b>Get latest clip</b>: <b>+</b> → name it <b>Get latest clip</b> → add <i>Get Contents of URL</i>: <code class="copyable" data-url="/api/clips/latest/raw?not=iPad"></code> (Method GET) → add <i>Copy to Clipboard</i> → optionally <i>Show Notification</i> "Copied". It takes the newest clip from your <i>other</i> devices (change <code>iPad</code> if you renamed this device).</li>
+            <li><b>Put them in Control Center</b> (iPadOS 18): swipe down from the top-right corner → tap <b>+</b> (top left) → <b>Add a Control</b> → <b>Shortcuts</b> → choose <b>Send clipboard</b>; repeat for <b>Get latest clip</b>.</li>
+            <li>Also handy: add them as <b>Lock Screen</b> or Home Screen widgets, or just say <i>"Hey Siri, get latest clip"</i>.</li>
+            <li><b>Send password</b> (for a password you copied in a password manager; it goes straight onto your other devices' clipboards, is cleared after a minute and never goes into the history): <b>+</b> → name it <b>Send password</b> → add <i>Get Clipboard</i> → add <i>Get Contents of URL</i>: <code class="copyable" data-url="/api/clips/secret?clear=60"></code>, Show More: Method <b>POST</b>, Headers <code>X-Clipvault</code> = <code>1</code>, <code>X-Device</code> = <code>iPad</code> and <code>Content-Type</code> = <code>text/plain</code>, Request Body <b>File</b> = Clipboard. Put it in Control Center next to the others.</li>
+          </ol>
+        </details>
+        <details class="howto"><summary>iPad / iPhone: more Shortcuts</summary>
+          <ol>
+            <li><b>Send clipboard:</b> new shortcut → <i>Get Clipboard</i> → <i>Get Contents of URL</i>: <code class="copyable" data-url="/api/clips"></code>, Method <b>POST</b>, Headers <code>X-Clipvault</code> = <code>1</code> and <code>X-Device</code> = <code>iPad</code>, Request Body <b>File</b> = Clipboard. Add it to the Share Sheet and Home Screen.</li>
+            <li><b>Get latest clip:</b> <i>Get Contents of URL</i>: <code class="copyable" data-url="/api/clips/latest/raw"></code> → <i>Copy to Clipboard</i>.</li>
+          </ol>
+        </details>
+        <details class="howto"><summary>Mac / Linux terminal</summary><pre id="cli-mac"></pre></details>
+        <details class="howto"><summary>Windows PowerShell</summary><pre id="cli-win"></pre></details>
+      </section>
+    </div>
+  </form>
+</dialog>
+
+<!-- opened from a notification: one tap copies the clip -->
+<dialog id="tapcopy" class="sheet small">
+  <form method="dialog">
+    <header class="sheet-head"><h2 id="tc-from">New clip</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="sheet-body">
+      <div id="tc-body" class="tc-body"></div>
+      <button type="button" class="btn primary big wide" id="tc-copy">Tap to copy</button>
+      <a class="btn primary big wide" id="tc-dl" hidden>Download</a>
+      <button type="button" class="btn ghost wide" id="tc-show">Show in history</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- keyboard shortcuts -->
+<dialog id="shortcuts" class="sheet small">
+  <form method="dialog">
+    <header class="sheet-head"><h2>Keyboard shortcuts</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="sheet-body">
+      <table class="keys">
+        <tr><td><kbd>⌘</kbd> <kbd>V</kbd></td><td>Send what you copied (anywhere on the clipboard page)</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>Enter</kbd></td><td>Send the text you typed</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>K</kbd> or <kbd>/</kbd></td><td>Search</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>1</kbd></td><td>Clipboard</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>2</kbd></td><td>Vault</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>N</kbd></td><td>New vault item (vault open)</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>L</kbd></td><td>Lock the vault</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Close / go back</td></tr>
+        <tr><td><kbd>⌘</kbd> <kbd>/</kbd> or <kbd>?</kbd></td><td>This list</td></tr>
+      </table>
+      <p class="set-note">On Windows and Android keyboards use <kbd>Ctrl</kbd> instead of <kbd>⌘</kbd>.</p>
+    </div>
+  </form>
+</dialog>
+
+<!-- change master password -->
+<dialog id="changepw" class="sheet small">
+  <form id="changepw-form" method="dialog" autocomplete="off">
+    <header class="sheet-head"><h2>Change master password</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="sheet-body">
+      <label>Current password<input type="password" id="cp-old" autocomplete="current-password" required></label>
+      <label>New password<input type="password" id="cp-new" autocomplete="new-password" required minlength="10"></label>
+      <label>Repeat new password<input type="password" id="cp-new2" autocomplete="new-password" required></label>
+      <p class="err" id="cp-err" hidden></p>
+    </div>
+    <footer class="sheet-foot"><span class="spacer"></span><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit" value="ok">Change</button></footer>
+  </form>
+</dialog>
+
+<!-- AI access: overview -->
+<dialog id="ai-dialog" class="sheet">
+  <form method="dialog">
+    <header class="sheet-head"><h2>AI access</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="sheet-body" id="ai-body"></div>
+  </form>
+</dialog>
+
+<!-- AI access: approve a request -->
+<dialog id="ai-approve" class="sheet small">
+  <form method="dialog" id="ai-approve-form">
+    <header class="sheet-head"><h2 id="aa-title">AI wants to use vault keys</h2></header>
+    <div class="sheet-body">
+      <p id="aa-reason" class="aa-reason"></p>
+      <div id="aa-keys" class="aa-keys"></div>
+      <label>For how long
+        <select id="aa-minutes"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option></select>
+      </label>
+      <p class="small">The AI never sees the values: the broker uses them for it. You can end the session any time.</p>
+    </div>
+    <footer class="sheet-foot"><button type="button" class="btn ghost danger-text" id="aa-deny">Deny</button><span class="spacer"></span><button type="submit" class="btn primary" id="aa-ok">Approve</button></footer>
+  </form>
+</dialog>
+
+<!-- generic prompt / confirm -->
+<dialog id="ask" class="sheet small">
+  <form method="dialog">
+    <header class="sheet-head"><h2 id="ask-title"></h2></header>
+    <div class="sheet-body"><p id="ask-text"></p><input id="ask-input" hidden></div>
+    <footer class="sheet-foot"><span class="spacer"></span><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok" id="ask-ok">OK</button></footer>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" popover="manual" aria-live="assertive"></div>
+</body>
+</html>
